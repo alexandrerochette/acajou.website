@@ -1,0 +1,425 @@
+    html {
+        font-family: "Futura", "Century Gothic", sans-serif;
+        color: white;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+   
+        
+        /* 2. Alternatively, use this modern property if padding-bottom isn't enough */
+        display: flow-root; 
+        
+        background: transparent;
+    }
+
+    html {
+        /* 3. Ensure the gradient stretches to the absolute bottom of the document */
+        height: auto;
+        min-height: 100%;
+        
+        /* Apply background here */
+        background-image: linear-gradient(135deg, #7da0b9 0%, #1c6396 100%);
+        background-size: cover;
+        background-size: 100% 100%;
+        background-attachment: scroll; 
+        background-repeat: no-repeat;
+        background-color: #2a1d41; /* Fallback for the very bottom */
+        overscroll-behavior-y: contain;
+    }
+
+    .content {
+        position: relative;
+        z-index: 1;
+        margin-left: auto;
+        margin-right:auto;
+        width: 80%;
+
+        margin-top:0
+    }
+    .content h1 {
+        text-align: center;
+    }
+
+    header {
+        padding: 0.2em 0.4em;
+         background: linear-gradient(to bottom, 
+        #16507a 0%, 
+        #16507a 1.4lh, 
+        transparent 1.5lh, 
+        transparent 100%);
+        
+    }
+    header a {
+        text-decoration: none;
+        color: white;
+    }
+
+    .hero {
+        display: flex;
+        flex-wrap: wrap;           /* Allows the logo div to drop to a new line */
+        justify-content: space-between; /* Pushes the two navs to opposite sides */
+        align-items: center;       /* Vertically aligns nav items if they have different heights */
+    }
+    .topnav, .subsections_nav {
+        display: flex;
+        gap: 1em;                 /* Adds space between the links */
+    }
+  
+
+   
+    .logo.hero {
+        flex-basis: 100%;         
+        text-align: center;     
+        padding:0;
+        margin-left:auto
+
+    }
+
+    h1.logo {
+       
+
+        color:#fbfafc;
+        position: relative;
+        font-size: max(200%, 7.8vh);
+        font-weight: bold;
+        display: block;
+        
+        text-align: center;
+        width: 100%;
+      
+        z-index: 1;
+        /*letter-spacing: 0.11cap;*/
+        /*text-shadow: 0.05em 0.05em 0.02em rgba(0,0,0,0.5);*/
+
+        margin:0;
+    }
+
+    h1.logo::before {
+        content: "";
+        display:block;
+        background-image: url(/call-me-bingo/images/logo.png);
+        background-position: center;
+        background-repeat: no-repeat;
+       /* width: 19%; */
+       height: 20vh;
+        aspect-ratio: 1 / 1;
+        background-size: contain;       
+        visibility: visible;
+        padding: 0;
+  
+        margin: 0.5em auto 0.3em auto;
+
+    }
+    h1.logo::after {
+        content: "";
+        position: absolute;
+        
+        /* Center it behind the H1 */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    
+        /* Make this large enough to be the 'background' */
+        aspect-ratio: 1 / 1;
+        height: 250%; /* Taller than the text to create that vertical glow */
+        
+        
+        
+       /* background-image: ;*/
+       background-image: radial-gradient(#256fa3, transparent 65%) ;
+       
+        /* Put it behind everything */
+        z-index: -1; 
+        
+        /* This ensures it doesn't block mouse clicks on links */
+        pointer-events: none; 
+    }
+
+    .message {
+        text-align: center;
+    }
+
+    ul.features {
+     
+        display: flex;
+       /* flex-wrap: nowrap;*/
+        flex-wrap: wrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    
+        scroll-behavior: smooth;
+        list-style: none;
+        padding: 0;
+
+        gap: 2em;
+        /* 1. Pull the element into the margins */
+        /* This calculation pulls the list to the very edges of the screen */
+        margin-left: -10vw; 
+        margin-right: -10vw;
+
+        /* 2. Add padding back so the first item aligns with your 80% container */
+        padding-left: 10vw;
+        padding-right: 10vw;
+
+        /* 3. Hide the scrollbar for the 'app' feel */
+        scrollbar-width: none; 
+         
+    }
+
+    
+
+    ul.features li {
+      
+        flex: 0 1 33%; 
+
+
+        min-width: 20em; 
+
+
+        max-width: 30%;
+
+        scroll-snap-align: center;
+        color:#0f0a23;
+        background-color: #fbfafc;
+        border-radius: 2em;
+      
+        border: 1px solid rgba(15, 10, 35, 0.3);
+    }
+
+    ul.features li a {
+        text-decoration: none;
+        color: inherit;
+        display: block; 
+        padding: 2rem;
+    }
+
+    ul.features::-webkit-scrollbar {
+        display: none;
+    }
+    ul.features {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    hgroup {
+        text-align: center;
+        margin:0;
+        padding:0;
+        margin-bottom: 4em;
+    }
+    hgroup h2 {
+        font-size: 180%;
+        margin-bottom:0.5em;
+    }
+    hgroup p {
+        margin-top: 0;
+        font-size: 140%
+    }
+    h2 {
+        text-align: center;
+    }
+
+
+    .features>li {
+        background-repeat: no-repeat;
+        background-size: auto 30%;
+        background-position: center 1em;
+    
+       padding-bottom:0;
+       margin-bottom: 0;
+       
+        transition: background-color 0.3s ease;
+    }
+
+    .features>li a {
+        background-repeat: no-repeat;
+        background-size: auto 30%;
+        background-position: center 1em;
+        padding-bottom:0;
+        margin-bottom: 0;
+    }
+
+    #uk_us_link   a {
+            background-size: auto 33%;
+        background-position: 2em 1em;
+        padding-top: 6em;
+        background-image: url(/call-me-bingo/images/bingo_balls.svg);
+    }
+
+
+
+    #draws_type_link  a {
+               background-size: auto 33%;
+        background-position: 2em 1em;
+        padding-top: 6em;
+        background-image: url(/call-me-bingo/images/timer.svg);
+    }
+
+    #speech_synth_link a  {
+        background-size: auto 40%;
+        background-position: 2em 0.5em;
+        padding-top: 6em;
+        background-image: url(/call-me-bingo/images/horn.svg);
+        
+    }
+
+    #airplay_link a{
+                background-size: auto 28%;
+        background-position: 3em 1.3em;
+        padding-top: 6em;
+        background-image: url(/call-me-bingo/images/airplay.svg);
+    }
+
+    #pattern_editor_link  a{
+        background-size: auto 33%;
+        background-position: 3em 1em;
+        padding-top: 6em;
+        background-image: url(/call-me-bingo/images/card-pattern7.svg);
+
+    }
+    #card_validation_link {
+        background-size: auto 33%;
+        background-position: 3em 1em;
+        padding-top: 6em;
+        background-image: url(/call-me-bingo/images/card-validation.svg);
+    }
+
+    #uk_us_link:hover {
+        color: white;
+        background-color: #961f04;
+    }
+    #draws_type_link:hover {
+        background-color: #5ea4a5;
+    }
+    #speech_synth_link:hover  {
+        background-color: #78aa28;
+    }
+
+    #airplay_link:hover {
+        color: white;
+        background-color: #5a28af;
+    }
+
+    #pattern_editor_link:hover {
+  
+        background-color: #b29b25;
+    }
+
+    #card_validation_link:hover {
+        color: white;
+        background-color: #1133bb;
+    }
+    
+
+.examplebox_container {
+    display:block;
+    background-color: white;
+    height: 200px;
+    width: 100%;
+}
+
+.feature_section {
+
+   margin-top: 5em;
+
+   max-width:85em;
+   margin-left: auto;
+   margin-right: auto;
+}
+
+.feature_section h2 {
+        font-size: 280%;
+}
+
+.feature_section .content {
+    box-sizing: border-box;
+    background: white;
+    color: black;
+    margin: 0;
+    padding: 2em;
+    border-radius: 2em;
+    width: 100%;
+    font-size: 130%;
+}
+.feature_section .content p {
+    padding-left: 3em;
+    padding-right: 3em;
+}
+
+.feature_section .gallery {
+    list-style-type: none;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.feature_section .gallery li {
+    margin: 1rem;
+}
+
+
+
+.feature_section .gallery .landscape img {
+    max-width: 65vw;
+    max-height: 65vh;
+}
+
+
+.feature_section .gallery video {
+  /*  max-width: 15vw; */
+    max-height: 80vh;
+}
+
+.feature_section .gallery img {
+ /*   max-width: 15vw;*/
+    max-height: 80vh;
+      border-radius: 2em;
+}
+
+        
+.video-container {
+  border-radius: 2em;
+  overflow: hidden; 
+  isolation: isolate; 
+}
+
+.video-container video {
+  width: 100%;
+  height: auto;
+  display: block; 
+}
+
+.hidden {
+    display:none
+}
+
+.features li:target .hidden {
+    display: block;
+}
+
+.features li#uk_us_link:target a {
+    display: block;
+    background-image: none;
+    padding-top: 1em;
+}
+
+.features li#draws_type_link:target a {
+    display: block;
+    background-image: none;
+    padding-top: 1em;
+}
+
+
+.message {
+    display:block;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: white;
+    color: black;
+    border: 1px solid rgb(120, 120, 120);
+  width: fit-content;
+  padding: 1em;
+  margin-top: 2em;
+}
